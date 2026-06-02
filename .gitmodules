@@ -1,0 +1,4 @@
+[submodule "drift"]
+	path = drift
+	url = https://github.com/UMich-CURLY/drift.git
+	branch = dev_tensegrity

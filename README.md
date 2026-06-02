@@ -52,59 +52,54 @@
 | :-: | 
 | Both real-world or simulated IMU and cable length sensors are inputs into an optimization-based robot shape reconstruction algorithm. The reconstructed shape provides the positions of the robot’s endcaps in the body frame. Next, the computed kinematics, based on the contact points between the endcaps and ground, are utilized within a contact-aided Invariant EKF to estimate the robot pose. Finally, the global endcap positions are computed by transforming the reconstructed shape into the body pose within a global frame. |
 
+## Requirments:
+### Python 3.8+ with:
+- mujoco == 2.3.3
+- mujoco-python-viewer
+- ROS1(noetic)
 
-## Updates
+### Setup DRIFT submodule
+- Follow the instructions in [DRIFT](./drift/README.md)
 
-- \[2024.10\] - Our [paper](https://arxiv.org/abs/2410.24226) is available on arXiv.
+## How to run:
 
+### Collect rosbag in simulation::
+```bash
+roscore
 
-## Outline
+python src/ros_simulation.py
 
-- [About](#about)
-- [Framework](#framework)
-- [Updates](#updates)
-- [Outline](#outline)
-- [TODO List](#todo-list)
-- [Citation](#citation)
-- [License](#license)
+python src/ros_controller.py
 
+rosbag record -a
+```
 
-<!-- ## :gear: Installation
+### Run state estimation:
+```bash
+python src/ros_reconstruction.py
 
-For details related to installation and environment setups, kindly refer to [INSTALL.md](assets/INSTALL.md).
+rosrun drift three_bar_tensegity
 
-
-## :rocket: Getting Started
-
-To learn more usage about this codebase, kindly refer to [GET_STARTED.md](assets/GET_STARTED.md). -->
-
-## TODO List
-- [x] Initial README
-- [x] ArXiv paper release
-- [ ] Initial code release
+rosbag play --queue=1000 <bagfile> --clock
+```
 
 ## Citation
 If you find this work helpful for your research, please kindly consider citing our papers:
 
 ```bibtex
- @article{tong2024tensegrity,
-            title={Tensegrity Robot Proprioceptive State Estimation with Geometric Constraints},
-            author={Tong, Wenzhe and Lin, Tzu-Yuan and Mi, Jonathan and Jiang, Yicheng and Maani Ghaffari and Huang, Xiaonan},
-            journal={arXiv preprint arXiv:2410.24226},
-            year={2024}
-          }
+@article{tong2025tensegrity,
+  title={Tensegrity robot proprioceptive state estimation with geometric constraints},
+  author={Tong, Wenzhe and Lin, Tzu-Yuan and Mi, Jonathan and Jiang, Yicheng and Ghaffari, Maani and Huang, Xiaonan},
+  journal={IEEE Robotics and Automation Letters},
+  volume={10},
+  number={4},
+  pages={4069--4076},
+  year={2025},
+  publisher={IEEE}
+}
 ```
 
 
 ## License
 
 This work is under the <a rel="license" href="">MIT License</a>, while some specific implementations in this codebase might be with other licenses. Kindly refer to [LICENSE](assets/LICENSE) for a more careful check, if you are using our code for commercial matters.
-
-
-
-<!-- ## Acknowledgements
-
-This work is developed based on the [MMDetection3D](https://github.com/open-mmlab/mmdetection3d) codebase.
-
-> <img src="https://github.com/open-mmlab/mmdetection3d/blob/main/resources/mmdet3d-logo.png" width="31%"/><br>
-> MMDetection3D is an open-source toolbox based on PyTorch, towards the next-generation platform for general 3D perception. It is a part of the OpenMMLab project developed by MMLab. -->

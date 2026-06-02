@@ -1,0 +1,259 @@
+<!--
+  ~ Copyright (c) 2020.  -  present.  Kun Wang. All Rights Reserved.
+  -->
+
+<mujoco model="TT (v1.31)">
+    <!-- <include file="./common/skybox.xml"/>
+    <include file="./common/visual.xml"/>
+    <include file="./common/materials.xml"/> -->
+    <compiler angle="degree" coordinate="local" inertiafromgeom="true">
+        <lengthrange timestep="0.001"/>
+    </compiler>
+
+    <option timestep="0.001"
+            gravity="0 0 -9.81"
+            cone="elliptic"
+            solver="Newton"
+            integrator="implicitfast"
+            iterations="100"
+            impratio="1">
+            <!-- impratio default is 1 -->
+        <flag sensornoise="enable"
+              frictionloss="disable"/>
+    </option>
+
+    <visual>
+        <global offwidth="1024" offheight="768"/>
+    </visual>
+
+    <default>
+        <geom conaffinity="1" condim="6" contype="1" rgba="0.75 0.75 0.75 1" size="0.014" solref="-5000 -500"
+              density="1000" friction="1 0.005 0.0001"/>
+        <!-- <geom conaffinity="1" condim="6" contype="1" rgba="0.75 0.75 0.75 1" size="0.014" solref="-5000 -500"
+              density="1000" friction="0.4 0.4 0.4"/> -->
+        <site type="sphere" size="0.02"/>
+        <!-- red -->
+        <!-- <tendon width="0.005" rgba="1 1 1 0.5" damping="1000" stiffness="10000"/> -->
+        <!-- white -->
+        <tendon width="0.0025" rgba="1 0 0 0.5" damping="1000" stiffness="10000"/>
+        <general ctrllimited='true' ctrlrange="-.5 0" dyntype="filter" gainprm="15000 0 0" biastype="none" dynprm="1 0 0" biasprm="0 0 0"/>
+    </default>
+
+    <asset>
+        <!--        <texture name="smallgrid" type="2d" builtin="checker" rgb1=".1 .2 .3" rgb2=".2 .3 .4" width="50" height="50" mark="edge" markrgb=".2 .3 .4"/>-->
+        <!--        <material name="smallgrid" texture="smallgrid" texrepeat="40 40" texuniform="true" reflectance=".2"/>-->
+        <texture builtin="gradient" height="100" rgb1="1 1 1" rgb2="0 0 0" type="skybox"
+                 width="100"/>
+        <texture builtin="flat" height="1278" mark="cross" markrgb="1 1 1" name="texgeom"
+                 random="0.01" rgb1="0.8 0.6 0.4" rgb2="0.8 0.6 0.4" type="cube" width="127"/>
+        <texture builtin="checker" height="100" name="texplane" rgb1="0 0 0" rgb2="0.8 0.8 0.8"
+                 type="2d" width="100"/>
+        <material name="MatPlane" reflectance="0." shininess="1" specular="1" texrepeat="20 20"
+                  texture="texplane"/>
+        <material name="geom" texture="texgeom" texuniform="true"/>
+    </asset>
+
+    <worldbody>
+
+        <light cutoff="100" diffuse="1 1 1" dir="-0 0 -1.3" directional="true" exponent="1"
+                pos="0 0 1.3" specular=".1 .1 .1"/>
+        <!-- <light name='mylight' pos="0 0 6"/> -->
+        <geom conaffinity="1" material="MatPlane" name="floor" pos="0 0 0"
+              rgba="0.2 0.2 0.2 1" size="20 20 1" type="plane"/>
+        <!--         side camera-->
+        <!-- <camera name="camera_side" pos="0 -5 1" euler="90 0 0"/> -->
+        <!-- top 90 camera-->
+        <camera name="camera_top90" pos="0 4.5 13" axisangle="0 0 1 0"/>
+
+        <!-- exp 1 camera -->
+        <camera name="exp 1 cam" pos="-2 2 8" axisangle="0 0 1 0"/>
+        <!-- exp 2 camera -->
+        <camera name="exp 2 cam" pos="0 4.5 13" axisangle="0 0 1 0"/>
+        <!-- top camera -->
+        <!-- <camera name="camera_top" pos="0 -2 20" axisangle="1 0 0 10"/> -->
+        <!-- <camera name="paper-screenshot" pos="-2.584 -2.482 5.983" xyaxes="-0.004 -1.000 -0.000 0.837 -0.003 0.548"/> -->
+
+        <!-- ======= RODS ======= -->
+        <body name="r01_body" pos="0.25551711 -0.00069342  0.22404039" quat="-0.49720971  0.24315431  0.75327284 -0.35530059">
+            <geom name="r01" size="0.0381 0.688" pos="0 0 0" quat="1 0 0 0" type="cylinder" mass="1.0" rgba="1 1 1 .6"/>
+            <site name="IMU" pos="0 0 0" quat="1 0 0 0" size=".01"/>
+            <freejoint name="move0_1"/>
+            <!-- red 1 0 0 1 -->
+            <geom name="s0" pos="0 0  0.688" size="0.05" type="sphere" rgba="1 0 0 1" mass="0.5"/>
+            <geom name="s1" pos="0 0 -0.688" size="0.05" type="sphere" rgba="1 0 0 1" mass="0.5"/>
+            <!-- <geom name="s1" pos="0 0 -0.688" size="0.05" type="sphere" rgba="0 1 0 1" mass="0.5"/> -->
+            <geom name="b0" fromto="0 0  0.688 0 0  0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <geom name="b1" fromto="0 0 -0.688 0 0 -0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <site name="s0" pos="0 0  0.688" rgba="0 0 0 1" size=".01"/>
+            <site name="s1" pos="0 0 -0.688" rgba="0 0 0 1" size=".01"/>
+
+            <site name="h04" pos="-0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h03" pos=" 0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h02" pos=" 0    -0.05  0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h14" pos=" 0    -0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h13" pos=" 0     0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h15" pos=" 0.05  0    -0.668" rgba="1 0 0 1" size=".01"/>
+        </body>
+
+        <body name="r23_body" pos="0.14409445 0.0654207  0.33662589" quat=" 0.42572066  0.01379464 -0.53972521  0.72613244">
+            <geom name="r23" size="0.0381 0.688" pos="0 0 0" quat="1 0 0 0" type="cylinder" mass="1.0" rgba="1 1 1 .6"/>
+            <freejoint name="move2_3"/>
+            <!-- yellow 1 1 0 1 -->
+            <geom name="s2" pos="0 0  0.688" size="0.05" type="sphere" rgba="1 1 0 1" mass="0.5"/>
+            <!-- <geom name="s2" pos="0 0  0.688" size="0.05" type="sphere" rgba="0 0 1 1" mass="0.5"/> -->
+            <geom name="s3" pos="0 0 -0.688" size="0.05" type="sphere" rgba="1 1 0 1" mass="0.5"/>
+            <geom name="b2" fromto="0 0  0.688 0 0  0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <geom name="b3" fromto="0 0 -0.688 0 0 -0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <site name="s2" pos="0 0  0.688" rgba="0 0 0 1" size=".01"/>
+            <site name="s3" pos="0 0 -0.688" rgba="0 0 0 1" size=".01"/>
+
+            <site name="h24" pos="-0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h20" pos=" 0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h25" pos=" 0    -0.05  0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h31" pos=" 0    -0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h30" pos=" 0     0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h35" pos=" 0.05  0    -0.668" rgba="1 0 0 1" size=".01"/>
+        </body>
+
+        <body name="r45_body" pos="0.28544944 -0.04883333  0.38591159" quat="0.137357    0.06898275 -0.85996553  0.48665565">
+            <geom name="r45" size="0.0381 0.688" pos="0 0 0" quat="1 0 0 0" type="cylinder" mass="1.0" rgba="1 1 1 .6"/>
+            <freejoint name="move4_5"/>
+            <!-- blue 0 1 1 1 -->
+            <geom name="s4" pos="0 0  0.688" size="0.05" type="sphere" rgba="0 0 1 1" mass="0.5"/>
+            <geom name="s5" pos="0 0 -0.688" size="0.05" type="sphere" rgba="0 0 1 1" mass="0.5"/>
+            <!-- <geom name="s5" pos="0 0 -0.688" size="0.05" type="sphere" rgba="1 0 1 1" mass="0.5"/> -->
+            <geom name="b4" fromto="0 0  0.688 0 0  0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <geom name="b5" fromto="0 0 -0.688 0 0 -0.238" size="0.035" type="cylinder" rgba="0 0 0 1" mass="1"/>
+            <site name="s4" pos="0 0  0.688" rgba="0 0 0 1" size=".01"/>
+            <site name="s5" pos="0 0 -0.688" rgba="0 0 0 1" size=".01"/>
+
+            <site name="h41" pos="-0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h40" pos=" 0.05  0     0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h42" pos=" 0    -0.05  0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h51" pos=" 0    -0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h53" pos=" 0     0.05 -0.668" rgba="1 0 0 1" size=".01"/>
+            <site name="h52" pos=" 0.05  0    -0.668" rgba="1 0 0 1" size=".01"/>
+        </body>
+    </worldbody>
+
+    <tendon>
+        <spatial name="td_0" springlength="0.5">
+            <site site="h04"/>
+            <site site="h40"/>
+        </spatial>
+        <spatial name="td_1" springlength="0.5">
+            <site site="h02"/>
+            <site site="h20"/>
+        </spatial>
+        <spatial name="td_2" springlength="0.5">
+            <site site="h24"/>
+            <site site="h42"/>
+        </spatial>
+        <spatial name="td_3" springlength="0.5">
+            <site site="h15"/>
+            <site site="h51"/>
+        </spatial>
+        <spatial name="td_4" springlength="0.5">
+            <site site="h13"/>
+            <site site="h31"/>
+        </spatial>
+        <spatial name="td_5" springlength="0.5">
+            <site site="h35"/>
+            <site site="h53"/>
+        </spatial>
+        <spatial name="td_6" springlength="0.8" stiffness="10000">
+            <site site="h14"/>
+            <site site="h41"/>
+        </spatial>
+        <spatial name="td_7" springlength="0.8" stiffness="10000">
+            <site site="h03"/>
+            <site site="h30"/>
+        </spatial>
+        <spatial name="td_8" springlength="0.8" stiffness="10000">
+            <site site="h25"/>
+            <site site="h52"/>
+        </spatial>
+    </tendon>
+
+    <sensor>
+        <accelerometer name="accelerometer" site="IMU" noise="0.043"/>
+        <gyro name="gyro" site="IMU" noise="0.11"/>
+
+        <!-- BELOW are all in world frame -->
+        <framepos name="pos_s0" objname="s0" objtype="site"/>
+        <framepos name="pos_s1" objname="s1" objtype="site"/>
+        <framepos name="pos_s2" objname="s2" objtype="site"/>
+        <framepos name="pos_s3" objname="s3" objtype="site"/>
+        <framepos name="pos_s4" objname="s4" objtype="site"/>
+        <framepos name="pos_s5" objname="s5" objtype="site"/>
+        <framequat name="quat_s0" objname="s0" objtype="site"/>
+        <framequat name="quat_s1" objname="s1" objtype="site"/>
+        <framequat name="quat_s2" objname="s2" objtype="site"/>
+        <framequat name="quat_s3" objname="s3" objtype="site"/>
+        <framequat name="quat_s4" objname="s4" objtype="site"/>
+        <framequat name="quat_s5" objname="s5" objtype="site"/>
+
+        <framepos name="pos_r01" objname="r01" objtype="geom"/> 
+        <framepos name="pos_r23" objname="r23" objtype="geom"/>
+        <framepos name="pos_r45" objname="r45" objtype="geom"/>
+
+        <framequat name="quat_r01" objname="r01" objtype="geom"/>
+        <framequat name="quat_r23" objname="r23" objtype="geom"/>
+        <framequat name="quat_r45" objname="r45" objtype="geom"/>
+        <framequat name="quat_IMU" objname="IMU" objtype="site"/>
+
+        <framelinvel name="linvel_s0" objname="s0" objtype="site"/>
+        <framelinvel name="linvel_s1" objname="s1" objtype="site"/>
+        <framelinvel name="linvel_s2" objname="s2" objtype="site"/>
+        <framelinvel name="linvel_s3" objname="s3" objtype="site"/>
+        <framelinvel name="linvel_s4" objname="s4" objtype="site"/>
+        <framelinvel name="linvel_s5" objname="s5" objtype="site"/>
+
+        <framepos name="pos_IMU" objname="IMU" objtype="site"/>
+    <!-- 
+        <frameangvel name="angvel_s0" objname="s0" objtype="site"/>
+        <frameangvel name="angvel_s1" objname="s1" objtype="site"/>
+        <frameangvel name="angvel_s2" objname="s2" objtype="site"/>
+        <frameangvel name="angvel_s3" objname="s3" objtype="site"/>
+        <frameangvel name="angvel_s4" objname="s4" objtype="site"/>
+        <frameangvel name="angvel_s5" objname="s5" objtype="site"/> -->
+
+        <force name="force_0" site="h04"/>
+        <force name="force_1" site="h02"/>
+        <force name="force_2" site="h24"/>
+        <force name="force_3" site="h15"/>
+        <force name="force_4" site="h13"/>
+        <force name="force_5" site="h35"/>
+        <force name="force_6" site="h14"/>
+        <force name="force_7" site="h03"/>
+        <force name="force_8" site="h25"/>
+
+    </sensor>
+
+    <actuator>
+        <general name='act_0' tendon="td_0"/>
+        <general name='act_1' tendon="td_1"/>
+        <general name='act_2' tendon="td_2"/>
+        <general name='act_3' tendon="td_3"/>
+        <general name='act_4' tendon="td_4"/>
+        <general name='act_5' tendon="td_5"/>
+        <!-- <general name='act_6' tendon="td_6"/>
+        <general name='act_7' tendon="td_7"/>
+        <general name='act_8' tendon="td_8"/> -->
+
+        <!-- <position name='act_0' tendon="td_0"/>
+        <position name='act_1' tendon="td_1"/>
+        <position name='act_2' tendon="td_2"/>
+        <position name='act_3' tendon="td_3"/>
+        <position name='act_4' tendon="td_4"/>
+        <position name='act_5' tendon="td_5"/> -->
+        <!-- <position name='act_6' tendon="td_6"/>
+        <position name='act_7' tendon="td_7"/>
+        <position name='act_8' tendon="td_8"/> -->
+    </actuator>
+    <!--    <actuator>-->
+    <!--        <general name="f0" gear="0 0 10 0 0 0" joint="move0_1"/>-->
+    <!--        <general name="f1" gear="0 0 10 0 0 0" joint="move2_3"/>-->
+    <!--        <general name="f2" gear="0 0 10 0 0 0" joint="move4_5"/>-->
+    <!--    </actuator>-->
+</mujoco>
